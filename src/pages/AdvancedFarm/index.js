@@ -248,7 +248,6 @@ const AdvancedFarm = () => {
   const [showIFARMInfo, setShowIFARMInfo] = useState(false)
   const [showSiloUSDCInfo, setShowSiloUSDCInfo] = useState(true)
   const [showFoldingStrategyInfo, setShowFoldingStrategyInfo] = useState(true)
-  const [showPauseInfo, setShowPauseInfo] = useState(true)
   const [supportedVault, setSupportedVault] = useState(false)
   const [hasPortalsError, setHasPortalsError] = useState(true)
   const [badgeId, setBadgeId] = useState(-1)
@@ -905,11 +904,6 @@ const AdvancedFarm = () => {
     localStorage.setItem(`foldingStrategyInfoClosed_${id}`, 'true')
   }
 
-  const closePauseBadge = () => {
-    setShowPauseInfo(false)
-    localStorage.setItem(`pauseInfoClosed_${id}`, 'true')
-  }
-
   useEffect(() => {
     if (id === 'silo_VM_USDC' || id === 'silo_sUSDX_USDC' || id === 'IPOR_USDC_arbitrum') {
       const siloInfoClosed = localStorage.getItem(`siloInfoClosed_${id}`)
@@ -924,15 +918,6 @@ const AdvancedFarm = () => {
       const foldingInfoClosed = localStorage.getItem(`foldingStrategyInfoClosed_${id}`)
       if (foldingInfoClosed === 'true') {
         setShowFoldingStrategyInfo(false)
-      }
-    }
-  }, [id])
-
-  useEffect(() => {
-    if (id === 'IPOR_USDC_base' || id === 'IporLending_USDC') {
-      const pauseInfoClosed = localStorage.getItem(`pauseInfoClosed_${id}`)
-      if (pauseInfoClosed === 'true') {
-        setShowPauseInfo(false)
       }
     }
   }, [id])
@@ -2194,26 +2179,6 @@ const AdvancedFarm = () => {
               </WelcomeContent>
               <WelcomeClose>
                 <RxCross2 onClick={closeSiloUSDCBadge} />
-              </WelcomeClose>
-            </WelcomeBox>
-          )}
-          {(id === 'IPOR_USDC_base' || id === 'IporLending_USDC') && showPauseInfo && (
-            <WelcomeBox
-              $bgcolortooltip={bgColorTooltip}
-              $fontcolortooltip={fontColorTooltip}
-              $bordercolor={borderColor}
-            >
-              <BiInfoCircle className="info-circle" fontSize={20} />
-              <WelcomeContent>
-                <WelcomeTitle>Vault Notice</WelcomeTitle>
-                <WelcomeText>
-                  Entry and exit are paused for about 48 hours from 5PM UTC on Dec 6 while a
-                  configuration update to an underlying vault clears its timelock; all assets remain
-                  secure. For questions, reach out via Discord support ticket.
-                </WelcomeText>
-              </WelcomeContent>
-              <WelcomeClose>
-                <RxCross2 onClick={closePauseBadge} />
               </WelcomeClose>
             </WelcomeBox>
           )}
